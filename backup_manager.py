@@ -1,5 +1,7 @@
 import os
 import sys
+from datetime import datetime
+from pathlib import Path
 from netmiko import ConnectHandler
 from netmiko.exceptions import NetmikoTimeoutException, NetmikoAuthenticationException
 from dotenv import load_dotenv
@@ -40,6 +42,18 @@ try:
     print("\n" + "="*40 + " START OF CONFIGURATION " + "="*40)
     print(running_config)
     print("="*40 + "  END OF CONFIGURATION  " + "="*40 + "\n")
+
+    timestamp = datetime.now().strftime('%Y-%m-%d_%H.%M')
+    filename = f"{hostname}_{timestamp}.txt"
+    
+    backup_dir = Path("backups")
+    file_path = backup_dir / filename
+
+    print(f"INFO: Saving backup to {file_path}...")
+    with open(file_path, "w", encoding="utf-8") as file:
+        file.write(running_config)
+        
+    print(f"SUCCESS: Backup saved successfully for device {hostname}!")
     
     connection.disconnect()
     print("INFO: Connection closed cleanly")
