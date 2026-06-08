@@ -14,7 +14,7 @@ CISCO_PASS = os.environ.get('CISCO_PASS')
 
 # Validação simpls pra saber se as variaveis foram caregadas
 if not CISCO_USER or not CISCO_PASS:
-    print("ERRO: As variáveis de ambiente não foram carregadas corretamente do arquivo .env!")
+    print("ERROR: Environment variables could not be loaded from .env file!")
     sys.exit(1)
 
 ios_xe_device = {
@@ -25,21 +25,21 @@ ios_xe_device = {
     'port': 22,
 }
 
-print("Iniciando tentativa de conexão SSH via carregamento de arquivo .env...")
+print("INFO: Starting SSH connection to the Cisco device...")
 
 try:
     connection = ConnectHandler(**ios_xe_device)
-    print("Conexão estabelecida com sucesso!")
+    print("SUCCESS: Connection established successfully!")
     
     hostname = connection.find_prompt()
-    print(f"Prompt do dispositivo encontrado: {hostname}")
+    print(f"INFO: Device hostname identified as: {hostname}")
     
     connection.disconnect()
-    print("Conexão encerrada com sucesso.")
+    print("INFO: Connection closed cleanly")
 
 except NetmikoTimeoutException:
-    print("Erro: Tempo limite esgotado.")
+    print("ERROR: Connection timed out. Check host reachability.")
 except NetmikoAuthenticationException:
-    print("Erro: Falha na autenticação. Verifique os dados no arquivo .env.")
+    print("ERROR: Authentication failed. Check your .env credentials.")
 except Exception as e:
-    print(f"Ocorreu um erro inesperado: {e}")
+    print(f"ERROR: An unexpected error occurred: {e}")
