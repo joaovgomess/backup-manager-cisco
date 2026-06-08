@@ -33,6 +33,13 @@ try:
     
     hostname = connection.find_prompt()
     print(f"INFO: Device hostname identified as: {hostname}")
+
+    print("INFO: Collecting running-config... This might take a few seconds.")
+    running_config = connection.send_command('show running-config')
+
+    print("\n" + "="*40 + " START OF CONFIGURATION " + "="*40)
+    print(running_config)
+    print("="*40 + "  END OF CONFIGURATION  " + "="*40 + "\n")
     
     connection.disconnect()
     print("INFO: Connection closed cleanly")
