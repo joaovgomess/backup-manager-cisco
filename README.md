@@ -53,8 +53,8 @@ This project interacts with live Cisco hardware. We utilize the free, public **C
 
 ### 2. Clone the Repository
 ```bash
-git clone [https://github.com/joaovgomess/gerenciador-backup-cisco](https://github.com/joaovgomess/gerenciador-backup-cisco)
-cd gerenciador-backup-cisco
+git clone [https://github.com/joaovgomess/gerenciador-backup-cisco](https://github.com/joaovgomess/backup-manager-cisco)
+cd backup-manager-cisco
 ```
 
 ### 3. Initialize and Activate the Virtual Environment
@@ -137,8 +137,8 @@ Este projeto interage com hardwares reais da Cisco. Nós utilizamos o ambiente g
 
 ### 2. Clone o Repositório
 ```bash
-git clone [https://github.com/joaovgomess/gerenciador-backup-cisco](https://github.com/joaovgomess/gerenciador-backup-cisco)
-cd gerenciador-backup-cisco
+git clone [https://github.com/joaovgomess/gerenciador-backup-cisco](https://github.com/joaovgomess/backup-manager-cisco)
+cd backup-manager-cisco
 ```
 
 ### 3. Inicialize e Ative o Ambiente Virtual
