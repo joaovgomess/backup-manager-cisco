@@ -25,7 +25,7 @@ Beyond creating a useful disaster recovery tool, the primary goal of this reposi
 
 * **Network Automation with Netmiko:** Gaining hands-on experience with the industry-standard library for multi-vendor network automation, mastering SSH session handling, and programmatic terminal interaction.
 * **Environment Variables & Security:** Implementing enterprise-level security by using `python-dotenv` to inject sensitive parameters. No passwords, IPs, or credentials are ever exposed or hardcoded into the source code, preventing credential leaks on GitHub.
-* **Dry Run Validation & Verbose Output:** Implementing a logging architecture where the terminal outputs a visual stream of the network configuration before committing it to disk, facilitating easy debugging and staging.
+* **Verbose Output:** Printing each step and the full network configuration to the terminal before saving it to disk, which makes debugging easier.
 * **Cross-Platform File Handling:** Utilizing Python's native `pathlib` and `datetime` to build a highly adaptable script that automatically formats file naming structures with time-stamped parameters, ensuring compatibility across both Windows and Linux environments.
 * **Virtual Environment Management:** Following Python best practices by strictly isolating all external requirements within a `.venv` container, ensuring zero pollution of the local OS environment.
 
@@ -36,7 +36,7 @@ Beyond creating a useful disaster recovery tool, the primary goal of this reposi
 * Establishes secure SSH connections to Cisco IOS-XE devices.
 * Programmatically extracts target hostnames directly from the active command prompt.
 * Outputs the live `running-config` directly into the terminal for real-time validation.
-* Saves structured backup copies automatically named with data parameters (`hostname_YYYYMMDD_HHMM.txt`).
+* Saves structured backup copies automatically named with data parameters (`hostname_YYYY-MM-DD_HH.MM.txt`).
 * Features comprehensive error-handling blocks to intercept SSH connection timeouts and authentication failures without breaking execution.
 
 ---
@@ -53,7 +53,7 @@ This project interacts with live Cisco hardware. We utilize the free, public **C
 
 ### 2. Clone the Repository
 ```bash
-git clone [https://github.com/joaovgomess/gerenciador-backup-cisco](https://github.com/joaovgomess/backup-manager-cisco)
+git clone https://github.com/joaovgomess/backup-manager-cisco
 cd backup-manager-cisco
 ```
 
@@ -63,8 +63,11 @@ Ensure you are using your preferred terminal (such as Git Bash) inside your proj
 # Create the environment
 python -m venv .venv
 
-# Activate the environment (Git Bash / Linux / macOS)
+# Activate the environment (Windows, Git Bash)
 source .venv/Scripts/activate
+
+# Activate the environment (Linux / macOS)
+source .venv/bin/activate
 ```
 
 ### 4. Install Dependencies
@@ -109,7 +112,7 @@ Além de criar uma ferramenta útil para recuperação de desastres (Disaster Re
 
 * **Automação de Redes com Netmiko:** Ganhar experiência prática com a biblioteca que é padrão de mercado para automação de redes multi-vendor, dominando o tratamento de sessões SSH e interação programática via terminal.
 * **Variáveis de Ambiente e Segurança:** Implementar segurança em nível corporativo usando `python-dotenv` para injetar parâmetros sensíveis. Senhas, IPs ou credenciais nunca são expostos ou fixados diretamente no código-fonte, evitando o vazamento de credenciais no GitHub.
-* **Validação Dry Run e Modo Verbose:** Implementar uma arquitetura de logs onde o terminal exibe o fluxo visual da configuração de rede antes de salvá-la em disco, facilitando a depuração e os testes.
+* **Saída Verbosa:** Exibir no terminal cada etapa e a configuração de rede completa antes de salvá-la em disco, o que facilita a depuração.
 * **Manipulação de Arquivos Multiplataforma:** Utilizar as bibliotecas nativas `pathlib` e `datetime` do Python para construir um script altamente adaptável que formata automaticamente a estrutura de nomes dos arquivos com parâmetros de data/hora, garantindo compatibilidade tanto em ambientes Windows quanto Linux.
 * **Gerenciamento de Ambiente Virtual:** Seguir as melhores práticas de Python, isolando estritamente todos os requisitos externos dentro de um container `.venv`, garantindo que o sistema operacional local não seja poluído.
 
@@ -120,7 +123,7 @@ Além de criar uma ferramenta útil para recuperação de desastres (Disaster Re
 * Estabelece conexões SSH seguras com dispositivos Cisco IOS-XE.
 * Extrai programaticamente os hostnames dos alvos direto do prompt de comando ativo.
 * Exibe o `running-config` em tempo real diretamente no terminal para validação rápida.
-* Salva cópias de backup estruturadas e nomeadas automaticamente com parâmetros de data (`hostname_AAAAMMDD_HHMM.txt`).
+* Salva cópias de backup estruturadas e nomeadas automaticamente com parâmetros de data (`hostname_AAAA-MM-DD_HH.MM.txt`).
 * Possui blocos abrangentes de tratamento de erros para interceptar timeouts de conexão SSH e falhas de autenticação sem interromper a execução do script.
 
 ---
@@ -137,7 +140,7 @@ Este projeto interage com hardwares reais da Cisco. Nós utilizamos o ambiente g
 
 ### 2. Clone o Repositório
 ```bash
-git clone [https://github.com/joaovgomess/gerenciador-backup-cisco](https://github.com/joaovgomess/backup-manager-cisco)
+git clone https://github.com/joaovgomess/backup-manager-cisco
 cd backup-manager-cisco
 ```
 
@@ -146,8 +149,11 @@ cd backup-manager-cisco
 # Criar o ambiente virtual
 python -m venv .venv
 
-# Ativar o ambiente virtual (Git Bash / Linux / macOS)
+# Ativar o ambiente virtual (Windows, Git Bash)
 source .venv/Scripts/activate
+
+# Ativar o ambiente virtual (Linux / macOS)
+source .venv/bin/activate
 ```
 
 ### 4. Instale as Dependências
@@ -156,7 +162,7 @@ pip install -r requirements.txt
 ```
 
 ### 5. Configure suas Credenciais Protegidas
-Crie un arquivo chamado .env na raiz do seu projeto (este arquivo é automaticamente ignorado pelo .gitignore). Preencha-o com os parâmetros gerados na sua sessão do Cisco DevNet:
+Crie um arquivo chamado .env na raiz do seu projeto (este arquivo é automaticamente ignorado pelo .gitignore). Preencha-o com os parâmetros gerados na sua sessão do Cisco DevNet:
 ```bash
 CISCO_HOST=devnetsandboxiosxec9k.cisco.com
 CISCO_USER=seu_usuario_exclusivo_da_sandbox
