@@ -34,7 +34,7 @@ try:
     with ConnectHandler(**ios_xe_device) as connection:
         print("SUCCESS: Connection established successfully!")
 
-        hostname = connection.find_prompt()
+        hostname = connection.find_prompt().rstrip("#>")
         print(f"INFO: Device hostname identified as: {hostname}")
 
         print("INFO: Collecting running-config... This might take a few seconds.")
@@ -48,6 +48,7 @@ try:
         filename = f"{hostname}_{timestamp}.txt"
 
         backup_dir = Path("backups")
+        backup_dir.mkdir(exist_ok=True)
         file_path = backup_dir / filename
 
         print(f"INFO: Saving backup to {file_path}...")
