@@ -15,7 +15,7 @@ CISCO_USER = os.environ.get('CISCO_USER')
 CISCO_PASS = os.environ.get('CISCO_PASS')
 
 # Validação simpls pra saber se as variaveis foram caregadas
-if not CISCO_USER or not CISCO_PASS:
+if not CISCO_USER or not CISCO_PASS or not CISCO_HOST:
     print("ERROR: Environment variables could not be loaded from .env file!")
     sys.exit(1)
 
