@@ -30,32 +30,32 @@ ios_xe_device = {
 print("INFO: Starting SSH connection to the Cisco device...")
 
 try:
-    connection = ConnectHandler(**ios_xe_device)
-    print("SUCCESS: Connection established successfully!")
-    
-    hostname = connection.find_prompt()
-    print(f"INFO: Device hostname identified as: {hostname}")
+    # O with fecha a sessão SSH mesmo se algo falhar no meio do caminho
+    with ConnectHandler(**ios_xe_device) as connection:
+        print("SUCCESS: Connection established successfully!")
 
-    print("INFO: Collecting running-config... This might take a few seconds.")
-    running_config = connection.send_command('show running-config')
+        hostname = connection.find_prompt()
+        print(f"INFO: Device hostname identified as: {hostname}")
 
-    print("\n" + "="*40 + " START OF CONFIGURATION " + "="*40)
-    print(running_config)
-    print("="*40 + "  END OF CONFIGURATION  " + "="*40 + "\n")
+        print("INFO: Collecting running-config... This might take a few seconds.")
+        running_config = connection.send_command('show running-config')
 
-    timestamp = datetime.now().strftime('%Y-%m-%d_%H.%M')
-    filename = f"{hostname}_{timestamp}.txt"
-    
-    backup_dir = Path("backups")
-    file_path = backup_dir / filename
+        print("\n" + "="*40 + " START OF CONFIGURATION " + "="*40)
+        print(running_config)
+        print("="*40 + "  END OF CONFIGURATION  " + "="*40 + "\n")
 
-    print(f"INFO: Saving backup to {file_path}...")
-    with open(file_path, "w", encoding="utf-8") as file:
-        file.write(running_config)
-        
-    print(f"SUCCESS: Backup saved successfully for device {hostname}!")
-    
-    connection.disconnect()
+        timestamp = datetime.now().strftime('%Y-%m-%d_%H.%M')
+        filename = f"{hostname}_{timestamp}.txt"
+
+        backup_dir = Path("backups")
+        file_path = backup_dir / filename
+
+        print(f"INFO: Saving backup to {file_path}...")
+        with open(file_path, "w", encoding="utf-8") as file:
+            file.write(running_config)
+
+        print(f"SUCCESS: Backup saved successfully for device {hostname}!")
+
     print("INFO: Connection closed cleanly")
 
 except NetmikoTimeoutException:
